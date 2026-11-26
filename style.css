@@ -1,0 +1,288 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  background: #0f1220;
+  color: #e8eaf6;
+  line-height: 1.5;
+}
+
+.header {
+  text-align: center;
+  padding: 40px 20px 24px;
+  background: linear-gradient(135deg, #1a237e, #4a148c);
+}
+
+.header h1 {
+  font-size: 2.6rem;
+  margin-bottom: 8px;
+}
+
+.header p {
+  opacity: 0.85;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.step {
+  background: #181c33;
+  padding: 18px 20px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+}
+
+.step h2 {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  color: #b39ddb;
+}
+
+.hint {
+  font-size: 0.8rem;
+  font-weight: normal;
+  color: #8087b5;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Separate buttons for industries and genres */
+.btn {
+  padding: 12px 22px;
+  border-radius: 10px;
+  border: 2px solid #3a4080;
+  background: #0f1220;
+  color: #e8eaf6;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn:hover {
+  border-color: #7c4dff;
+}
+
+.btn.active {
+  background: #7c4dff;
+  border-color: #7c4dff;
+  color: #fff;
+}
+
+.btn.language {
+  padding: 16px 30px;
+  font-size: 1.15rem;
+}
+
+.btn.genre {
+  padding: 8px 16px;
+  font-size: 0.9rem;
+}
+
+.btn .count {
+  font-weight: 400;
+  opacity: 0.7;
+  margin-left: 4px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+#searchInput {
+  flex: 1;
+  min-width: 200px;
+  padding: 11px 14px;
+  font-size: 1rem;
+  border-radius: 10px;
+  border: 2px solid #3a4080;
+  background: #0f1220;
+  color: #fff;
+  outline: none;
+}
+
+#searchInput:focus {
+  border-color: #7c4dff;
+}
+
+select {
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: #0f1220;
+  color: #fff;
+  border: 2px solid #3a4080;
+}
+
+.reset-btn {
+  padding: 11px 20px;
+  border-radius: 10px;
+  border: none;
+  background: #ff6d00;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reset-btn:hover {
+  opacity: 0.85;
+}
+
+.result-count {
+  margin: 8px 0 14px;
+  color: #b0b6e0;
+}
+
+/* Movie name boxes (no images) */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  background: #181c33;
+  border: 2px solid #2c3262;
+  border-radius: 12px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.card:hover {
+  border-color: #7c4dff;
+  transform: translateY(-3px);
+}
+
+.card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+.meta {
+  font-size: 0.82rem;
+  color: #9fa8da;
+  margin-bottom: 8px;
+}
+
+.rating {
+  color: #ffd54f;
+  font-weight: 700;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tag {
+  font-size: 0.72rem;
+  background: #2c3262;
+  padding: 3px 8px;
+  border-radius: 10px;
+}
+
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px;
+  color: #9fa8da;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 10;
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-content {
+  background: #181c33;
+  border-radius: 16px;
+  max-width: 520px;
+  width: 100%;
+  padding: 26px;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+.modal-content h2 {
+  margin-bottom: 6px;
+  padding-right: 30px;
+}
+
+.modal-content p {
+  margin: 12px 0;
+}
+
+.imdb-btn {
+  display: inline-block;
+  background: #f5c518;
+  color: #000;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  margin-top: 6px;
+}
+
+.similar h4 {
+  margin: 16px 0 8px;
+  color: #b39ddb;
+}
+
+.similar-item {
+  display: inline-block;
+  margin: 0 6px 6px 0;
+  padding: 6px 12px;
+  background: #2c3262;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.similar-item:hover {
+  background: #7c4dff;
+}
+
+.footer {
+  text-align: center;
+  padding: 24px;
+  font-size: 0.8rem;
+  color: #7e86b8;
+}
