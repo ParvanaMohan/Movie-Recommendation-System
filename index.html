@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineMatch - Movie Recommender</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="header">
+    <h1>🎬 CineMatch</h1>
+    <p>Pick an industry, pick your genres, get movie recommendations</p>
+  </header>
+
+  <main class="container">
+
+    <section class="step">
+      <h2>1. Choose Industry</h2>
+      <div id="languageButtons" class="button-row"></div>
+    </section>
+
+    <section class="step">
+      <h2>2. Choose Genres <span class="hint">(select one or more, movies matching any of them are shown)</span></h2>
+      <div id="genreButtons" class="button-row"></div>
+    </section>
+
+    <section class="step controls">
+      <input type="text" id="searchInput" placeholder="Search movie name..." />
+      <select id="sortSelect">
+        <option value="rating">Rating (high to low)</option>
+        <option value="year">Newest first</option>
+        <option value="title">Title (A-Z)</option>
+      </select>
+      <button id="resetBtn" class="reset-btn">Reset</button>
+    </section>
+
+    <p id="resultCount" class="result-count"></p>
+    <section id="movieGrid" class="grid"></section>
+
+  </main>
+
+  <!-- Popup for movie details -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <button id="closeModal" class="close-btn">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Ratings are approximate. For exact details, use the IMDb button inside each movie.</p>
+  </footer>
+
+  <script src="movies.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
